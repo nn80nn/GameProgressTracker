@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="n.game.gameprogresstracker.controller.StatisticsDialogController"
+      styleClass="card" spacing="24" prefWidth="800" prefHeight="600">
+
+    <!-- Заголовок -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="📊" styleClass="title" />
+        <Label text="Статистика игр" styleClass="subtitle" />
+    </HBox>
+
+    <Separator />
+
+    <!-- Основная статистика в карточках -->
+    <HBox spacing="20" alignment="CENTER">
+        <!-- Карточки статистики -->
+        <VBox styleClass="stats-card" spacing="8" alignment="CENTER">
+            <Label fx:id="totalGamesLabel" text="0" styleClass="stats-number" />
+            <Label text="🎮 Всего игр" styleClass="stats-label" />
+        </VBox>
+
+        <VBox styleClass="stats-card" spacing="8" alignment="CENTER">
+            <Label fx:id="completedGamesLabel" text="0" styleClass="stats-number" />
+            <Label text="✅ Завершено" styleClass="stats-label" />
+        </VBox>
+
+        <VBox styleClass="stats-card" spacing="8" alignment="CENTER">
+            <Label fx:id="inProgressLabel" text="0" styleClass="stats-number" />
+            <Label text="🎯 В процессе" styleClass="stats-label" />
+        </VBox>
+
+        <VBox styleClass="stats-card" spacing="8" alignment="CENTER">
+            <Label fx:id="completionRateLabel" text="0%" styleClass="stats-number" />
+            <Label text="📈 Завершено" styleClass="stats-label" />
+        </VBox>
+    </HBox>
+
+    <!-- Детальная информация -->
+    <HBox spacing="24" VBox.vgrow="ALWAYS">
+        
+        <!-- Левая панель - подробная статистика -->
+        <VBox styleClass="card-compact" spacing="16" prefWidth="350">
+            <Label text="📋 Детальная статистика" styleClass="section-header" />
+            
+            <GridPane hgap="16" vgap="12">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="NEVER" minWidth="150" />
+                    <ColumnConstraints hgrow="ALWAYS" />
+                </columnConstraints>
+
+                <!-- Статистика времени -->
+                <Label text="⏱️ Общее время:" styleClass="filter-label" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <Label fx:id="totalHoursLabel" text="0 ч" styleClass="stats-value" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="📊 Средний рейтинг:" styleClass="filter-label" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <HBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <Label fx:id="averageRatingLabel" text="0.0" styleClass="stats-value" />
+                    <Label text="⭐" styleClass="filter-label" />
+                </HBox>
+
+                <!-- Прогресс-бар общего завершения -->
+                <Label text="🏁 Прогресс:" styleClass="filter-label" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                    <ProgressBar fx:id="overallProgressBar" prefWidth="200" progress="0" />
+                    <Label fx:id="progressDetailsLabel" text="0 из 0 игр завершено" styleClass="stats-label" />
+                </VBox>
+
+                <!-- Статистика по статусам -->
+                <Label text="📋 Не начато:" styleClass="filter-label" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <Label fx:id="notStartedLabel" text="0" styleClass="stats-value" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                <Label text="⏸️ Приостановлено:" styleClass="filter-label" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                <Label fx:id="onHoldLabel" text="0" styleClass="stats-value" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                <Label text="❌ Заброшено:" styleClass="filter-label" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                <Label fx:id="droppedLabel" text="0" styleClass="stats-value" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+            </GridPane>
+        </VBox>
+
+        <!-- Правая панель - диаграмма -->
+        <VBox styleClass="chart" spacing="16" HBox.hgrow="ALWAYS" alignment="CENTER">
+            <Label text="🔄 Распределение по статусам" styleClass="section-header" />
+            <PieChart fx:id="statusChart" prefHeight="320" prefWidth="320" />
+            
+            <!-- Легенда диаграммы -->
+            <HBox spacing="16" alignment="CENTER">
+                <HBox spacing="4" alignment="CENTER_LEFT">
+                    <Label text="●" style="-fx-text-fill: #22c55e;" />
+                    <Label text="Завершено" styleClass="filter-label" />
+                </HBox>
+                <HBox spacing="4" alignment="CENTER_LEFT">
+                    <Label text="●" style="-fx-text-fill: #06b6d4;" />
+                    <Label text="В процессе" styleClass="filter-label" />
+                </HBox>
+                <HBox spacing="4" alignment="CENTER_LEFT">
+                    <Label text="●" style="-fx-text-fill: #a1a1aa;" />
+                    <Label text="Не начато" styleClass="filter-label" />
+                </HBox>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <!-- Кнопки действий -->
+    <Separator />
+    <HBox alignment="CENTER_RIGHT" spacing="12">
+        <Button text="🔄 Обновить" styleClass="button-secondary" onAction="#refreshStatistics" />
+        <Button text="📊 Экспорт отчета" styleClass="button-secondary" onAction="#exportReport" />
+        <Button text="❌ Закрыть" styleClass="button" onAction="#handleClose" />
+    </HBox>
+    
+</VBox>

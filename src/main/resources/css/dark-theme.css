@@ -1,0 +1,218 @@
+/* Dark Theme Override */
+.root {
+    -neutral-50: #0f172a;
+    -neutral-100: #1e293b;
+    -neutral-200: #334155;
+    -neutral-300: #475569;
+    -neutral-400: #64748b;
+    -neutral-500: #94a3b8;
+    -neutral-600: #cbd5e1;
+    -neutral-700: #e2e8f0;
+    -neutral-800: #f1f5f9;
+    -neutral-900: #f8fafc;
+    
+    -fx-background-color: -neutral-50;
+    -fx-text-fill: -neutral-800;
+}
+
+/* Cards in dark theme */
+.card {
+    -fx-background-color: -neutral-100;
+    -fx-border-color: -neutral-200;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 8, 0, 0, 4);
+}
+
+.card-compact {
+    -fx-background-color: -neutral-100;
+    -fx-border-color: -neutral-200;
+}
+
+/* Buttons */
+.button {
+    -fx-effect: dropshadow(gaussian, rgba(6, 182, 212, 0.4), 4, 0, 0, 2);
+}
+
+.button-secondary {
+    -fx-background-color: -neutral-200;
+    -fx-text-fill: -neutral-700;
+}
+
+.button-secondary:hover {
+    -fx-background-color: -neutral-300;
+}
+
+.button-danger:hover {
+    -fx-background-color: #dc2626;
+}
+
+/* Text and Labels */
+.title, .subtitle, .section-header {
+    -fx-text-fill: -neutral-900;
+}
+
+.filter-label, .stats-label {
+    -fx-text-fill: -neutral-600;
+}
+
+.stats-number {
+    -fx-text-fill: -neutral-800;
+}
+
+.stats-value {
+    -fx-text-fill: -neutral-700;
+}
+
+/* Form Controls */
+.text-field, .text-area, .combo-box-base {
+    -fx-background-color: -neutral-100;
+    -fx-border-color: -neutral-300;
+    -fx-text-fill: -neutral-800;
+}
+
+.text-field:focused, .text-area:focused, .combo-box-base:focused {
+    -fx-border-color: -primary-500;
+    -fx-effect: dropshadow(gaussian, rgba(6, 182, 212, 0.25), 0, 0, 0, 0), 
+                inset 0 0 0 1px rgba(6, 182, 212, 1);
+}
+
+.combo-box .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.combo-box .arrow {
+    -fx-background-color: -neutral-600;
+}
+
+/* Table View */
+.table-view {
+    -fx-background-color: -neutral-100;
+    -fx-border-color: -neutral-200;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: -neutral-200;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-text-fill: -neutral-700;
+    -fx-border-color: -neutral-300;
+}
+
+.table-view .table-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -neutral-700;
+    -fx-border-color: -neutral-200;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: rgba(6, 182, 212, 0.2);
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: -neutral-800;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: rgba(148, 163, 184, 0.1);
+}
+
+/* Menu and Toolbar */
+.menu-bar {
+    -fx-background-color: -neutral-100;
+    -fx-border-color: -neutral-200;
+}
+
+.menu-bar .menu {
+    -fx-text-fill: -neutral-700;
+}
+
+.menu-bar .menu:hover {
+    -fx-background-color: -neutral-200;
+}
+
+.toolbar {
+    -fx-background-color: -neutral-100;
+    -fx-border-color: -neutral-200;
+}
+
+/* Filter Panel */
+.filter-panel {
+    -fx-background-color: -neutral-100;
+    -fx-border-color: -neutral-200;
+}
+
+/* Progress and Sliders */
+.progress-bar > .track {
+    -fx-background-color: -neutral-200;
+}
+
+.progress-bar > .bar {
+    -fx-background-color: -primary-500;
+}
+
+.slider .track {
+    -fx-background-color: -neutral-200;
+}
+
+.slider .thumb {
+    -fx-background-color: -primary-500;
+}
+
+/* Spinner */
+.spinner {
+    -fx-background-color: -neutral-100;
+    -fx-border-color: -neutral-300;
+}
+
+.spinner .text-field {
+    -fx-text-fill: -neutral-800;
+}
+
+/* Context Menu */
+.context-menu {
+    -fx-background-color: -neutral-100;
+    -fx-border-color: -neutral-200;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 8, 0, 0, 4);
+}
+
+.menu-item {
+    -fx-background-color: transparent;
+    -fx-text-fill: -neutral-700;
+}
+
+.menu-item:hover {
+    -fx-background-color: -neutral-200;
+}
+
+/* Chart */
+.chart {
+    -fx-background-color: -neutral-100;
+}
+
+.chart-pie {
+    -fx-background-color: transparent;
+}
+
+/* Separators */
+.separator .line {
+    -fx-border-color: -neutral-200;
+}
+
+/* Scrollbar */
+.scroll-bar {
+    -fx-background-color: -neutral-100;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: -neutral-300;
+    -fx-background-radius: 4px;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: -neutral-400;
+}
+
+.scroll-bar .track {
+    -fx-background-color: transparent;
+}

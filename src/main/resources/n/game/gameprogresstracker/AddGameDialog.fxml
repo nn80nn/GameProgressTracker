@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="n.game.gameprogresstracker.controller.AddGameDialogController"
+      styleClass="card" spacing="24" prefWidth="500" prefHeight="600">
+    
+    <!-- Заголовок диалога -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="🎮" styleClass="title" />
+        <Label text="Добавить новую игру" styleClass="subtitle" />
+    </HBox>
+    
+    <Separator />
+    
+    <!-- Форма добавления игры -->
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
+        <VBox spacing="20">
+            
+            <!-- Основная информация -->
+            <VBox styleClass="card-compact" spacing="16">
+                <Label text="📋 Основная информация" styleClass="section-header" />
+                
+                <GridPane hgap="16" vgap="16">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="NEVER" minWidth="120" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="200" />
+                    </columnConstraints>
+
+                    <Label text="Название *" styleClass="filter-label" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <TextField fx:id="titleField" promptText="Введите название игры..." 
+                               GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                    <Label text="Жанр" styleClass="filter-label" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <TextField fx:id="genreField" promptText="RPG, Action, Strategy..." 
+                               GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                    <Label text="Платформа" styleClass="filter-label" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <TextField fx:id="platformField" promptText="PC, PlayStation, Xbox..." 
+                               GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                    <Label text="Статус *" styleClass="filter-label" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                    <ComboBox fx:id="statusComboBox" prefWidth="200" 
+                              GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                </GridPane>
+            </VBox>
+
+            <!-- Прогресс и оценка -->
+            <VBox styleClass="card-compact" spacing="16">
+                <Label text="📊 Прогресс и оценка" styleClass="section-header" />
+                
+                <GridPane hgap="16" vgap="16">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="NEVER" minWidth="120" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="200" />
+                    </columnConstraints>
+
+                    <Label text="Прогресс" styleClass="filter-label" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <VBox spacing="8" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Slider fx:id="progressSlider" min="0" max="100" value="0" showTickMarks="true" 
+                                showTickLabels="true" majorTickUnit="25" minorTickCount="4" />
+                        <Label fx:id="progressLabel" text="0%" styleClass="stats-label" />
+                    </VBox>
+
+                    <Label text="Часов сыграно" styleClass="filter-label" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <HBox spacing="8" alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <Spinner fx:id="hoursSpinner" prefWidth="120" />
+                        <Label text="часов" styleClass="filter-label" />
+                    </HBox>
+
+                    <Label text="Рейтинг" styleClass="filter-label" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                    <HBox spacing="8" alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                        <Spinner fx:id="ratingSpinner" prefWidth="120" />
+                        <Label text="⭐ (0-10)" styleClass="filter-label" />
+                    </HBox>
+
+                    <Label text="Дополнения" styleClass="filter-label" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                    <CheckBox fx:id="hasDLCCheckBox" text="Есть DLC/дополнения" 
+                              GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                </GridPane>
+            </VBox>
+
+            <!-- Заметки -->
+            <VBox styleClass="card-compact" spacing="16">
+                <Label text="📝 Заметки" styleClass="section-header" />
+                <TextArea fx:id="notesArea" prefHeight="100" wrapText="true"
+                          promptText="Добавьте свои впечатления, заметки о игре..." />
+            </VBox>
+            
+        </VBox>
+    </ScrollPane>
+
+    <!-- Кнопки действий -->
+    <Separator />
+    <HBox alignment="CENTER_RIGHT" spacing="12">
+        <Button onAction="#handleCancel" text="❌ Отмена" styleClass="button-secondary" />
+        <Button onAction="#handleOk" text="✅ Сохранить" styleClass="button-success" defaultButton="true" />
+    </HBox>
+    
+</VBox>

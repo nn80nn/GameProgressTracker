@@ -1,0 +1,649 @@
+/* ====== MODERN GAME PROGRESS TRACKER STYLES ====== */
+
+/* === Цветовые переменные === */
+.root {
+    /* Основные цвета - сине-зелёная палитра */
+    -primary-50: #ecfdf5;
+    -primary-100: #d1fae5;
+    -primary-200: #a7f3d0;
+    -primary-500: #10b981;
+    -primary-600: #059669;
+    -primary-700: #047857;
+    -primary-800: #065f46;
+    
+    /* Нейтральные цвета */
+    -neutral-50: #fafafa;
+    -neutral-100: #f4f4f5;
+    -neutral-200: #e4e4e7;
+    -neutral-300: #d4d4d8;
+    -neutral-400: #a1a1aa;
+    -neutral-500: #71717a;
+    -neutral-600: #52525b;
+    -neutral-700: #3f3f46;
+    -neutral-800: #27272a;
+    -neutral-900: #18181b;
+    
+    /* Семантические цвета */
+    -success: #22c55e;
+    -success-light: #dcfce7;
+    -warning: #f59e0b;
+    -warning-light: #fef3c7;
+    -danger: #ef4444;
+    -danger-light: #fee2e2;
+    -info: #3b82f6;
+    -info-light: #dbeafe;
+    
+    /* Игровые статусы */
+    -status-not-started: -neutral-400;
+    -status-in-progress: -primary-500;
+    -status-completed: -success;
+    -status-on-hold: -warning;
+    -status-dropped: -danger;
+    
+    /* Шрифты */
+    -fx-font-family: "Inter", "SF Pro Display", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    -fx-font-size: 14px;
+    -fx-font-smoothing-type: gray;
+}
+
+/* === Основные стили === */
+.root {
+    -fx-background-color: -neutral-50;
+    -fx-text-fill: -neutral-800;
+}
+
+/* === Заголовки === */
+.title {
+    -fx-font-size: 24px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -neutral-900;
+}
+
+.subtitle {
+    -fx-font-size: 18px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -neutral-700;
+}
+
+.section-header {
+    -fx-font-size: 16px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -neutral-800;
+}
+
+/* === Карточки и контейнеры === */
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 12, 0, 0, 2);
+    -fx-padding: 24;
+}
+
+.card-compact {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.04), 6, 0, 0, 1);
+    -fx-padding: 16;
+}
+
+/* === Навигация и меню === */
+.menu-bar {
+    -fx-background-color: white;
+    -fx-border-color: -neutral-200;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 12 24;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.04), 4, 0, 0, 1);
+}
+
+.menu-bar .menu {
+    -fx-font-weight: 500;
+}
+
+.menu-item {
+    -fx-padding: 8 16;
+    -fx-font-size: 13px;
+}
+
+.menu-item:focused {
+    -fx-background-color: -primary-50;
+    -fx-text-fill: -primary-700;
+}
+
+/* === Панель инструментов === */
+.toolbar {
+    -fx-background-color: white;
+    -fx-padding: 16 24;
+    -fx-spacing: 12;
+    -fx-alignment: center-left;
+}
+
+.toolbar .separator {
+    -fx-background-color: -neutral-200;
+    -fx-pref-width: 1;
+    -fx-pref-height: 24;
+}
+
+/* === Кнопки === */
+.button {
+    -fx-background-color: -primary-500;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 12 20;
+    -fx-font-weight: 500;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 0.25), 4, 0, 0, 2);
+}
+
+.button:hover {
+    -fx-background-color: -primary-600;
+    -fx-effect: dropshadow(gaussian, rgba(16, 185, 129, 0.35), 8, 0, 0, 4);
+    -fx-scale-y: 1.02;
+    -fx-scale-x: 1.02;
+}
+
+.button:pressed {
+    -fx-background-color: -primary-700;
+    -fx-effect: dropshadow(gaussian, rgba(6, 182, 212, 0.4), 2, 0, 0, 1);
+    -fx-scale-y: 0.98;
+    -fx-scale-x: 0.98;
+}
+
+.button-secondary {
+    -fx-background-color: transparent;
+    -fx-text-fill: -neutral-600;
+    -fx-border-color: -neutral-300;
+    -fx-border-width: 1.5;
+    -fx-effect: none;
+}
+
+.button-secondary:hover {
+    -fx-background-color: -neutral-50;
+    -fx-border-color: -neutral-400;
+    -fx-text-fill: -neutral-700;
+    -fx-effect: none;
+}
+
+.button-success {
+    -fx-background-color: -success;
+    -fx-effect: dropshadow(gaussian, rgba(34, 197, 94, 0.25), 4, 0, 0, 2);
+}
+
+.button-success:hover {
+    -fx-background-color: derive(-success, -10%);
+}
+
+.button-danger {
+    -fx-background-color: -danger;
+    -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.25), 4, 0, 0, 2);
+}
+
+.button-danger:hover {
+    -fx-background-color: derive(-danger, -10%);
+}
+
+.button-icon {
+    -fx-padding: 10;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-min-width: 40;
+    -fx-min-height: 40;
+}
+
+/* === Поля ввода === */
+.text-field, .text-area {
+    -fx-background-color: white;
+    -fx-border-color: -neutral-300;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 12 16;
+    -fx-font-size: 14px;
+    -fx-text-fill: -neutral-800;
+    -fx-prompt-text-fill: -neutral-400;
+}
+
+.text-field:focused, .text-area:focused {
+    -fx-border-color: -primary-500;
+    -fx-effect: dropshadow(gaussian, rgba(6, 182, 212, 0.2), 8, 0, 0, 0);
+}
+
+.text-field:error, .text-area:error {
+    -fx-border-color: -danger;
+    -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.2), 8, 0, 0, 0);
+}
+
+/* === ComboBox === */
+.combo-box {
+    -fx-background-color: white;
+    -fx-border-color: -neutral-300;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.combo-box:focused {
+    -fx-border-color: -primary-500;
+    -fx-effect: dropshadow(gaussian, rgba(6, 182, 212, 0.2), 8, 0, 0, 0);
+}
+
+.combo-box .list-cell {
+    -fx-padding: 12 16;
+    -fx-background-color: transparent;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: white;
+    -fx-border-color: -neutral-200;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 16, 0, 0, 4);
+}
+
+.combo-box-popup .list-view .list-cell:filled:hover {
+    -fx-background-color: -primary-50;
+    -fx-text-fill: -primary-700;
+}
+
+.combo-box-popup .list-view .list-cell:filled:selected {
+    -fx-background-color: -primary-500;
+    -fx-text-fill: white;
+}
+
+/* === Таблица === */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: -neutral-200;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.04), 8, 0, 0, 2);
+}
+
+.table-view .column-header-background {
+    -fx-background-color: -neutral-50;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: -neutral-200;
+    -fx-border-width: 0 1 1 0;
+    -fx-padding: 16 20;
+    -fx-font-weight: 600;
+    -fx-font-size: 13px;
+    -fx-text-fill: -neutral-700;
+}
+
+.table-view .table-cell {
+    -fx-border-color: -neutral-100;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 16 20;
+    -fx-font-size: 14px;
+    -fx-text-fill: -neutral-800;
+}
+
+.table-row-cell:even {
+    -fx-background-color: white;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: -neutral-50;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: -primary-100;
+    -fx-text-fill: -primary-800;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: -primary-50;
+}
+
+/* === Статусы игр === */
+.status-badge {
+    -fx-background-radius: 16;
+    -fx-padding: 6 12;
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+}
+
+.status-not-started {
+    -fx-background-color: -neutral-100;
+    -fx-text-fill: -neutral-600;
+}
+
+.status-in-progress {
+    -fx-background-color: -info-light;
+    -fx-text-fill: -info;
+}
+
+.status-completed {
+    -fx-background-color: -success-light;
+    -fx-text-fill: -success;
+}
+
+.status-on-hold {
+    -fx-background-color: -warning-light;
+    -fx-text-fill: -warning;
+}
+
+.status-dropped {
+    -fx-background-color: -danger-light;
+    -fx-text-fill: -danger;
+}
+
+/* === Прогресс-бар === */
+.progress-bar {
+    -fx-background-color: -neutral-200;
+    -fx-background-radius: 8;
+    -fx-pref-height: 8;
+}
+
+.progress-bar .bar {
+    -fx-background-color: linear-gradient(to right, -primary-500, -primary-600);
+    -fx-background-radius: 8;
+}
+
+.progress-indicator {
+    -fx-progress-color: -primary-500;
+}
+
+/* === Слайдер === */
+.slider {
+    -fx-padding: 10 0;
+}
+
+.slider .track {
+    -fx-background-color: -neutral-200;
+    -fx-background-radius: 4;
+    -fx-pref-height: 8;
+}
+
+.slider .thumb {
+    -fx-background-color: white;
+    -fx-border-color: -primary-500;
+    -fx-border-width: 3;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-pref-width: 24;
+    -fx-pref-height: 24;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 4, 0, 0, 1);
+}
+
+.slider .colored-track {
+    -fx-background-color: -primary-500;
+    -fx-background-radius: 4;
+}
+
+/* === Графики === */
+.chart {
+    -fx-background-color: white;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.04), 8, 0, 0, 2);
+    -fx-padding: 20;
+}
+
+.chart-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -neutral-800;
+}
+
+.chart-legend {
+    -fx-background-color: transparent;
+    -fx-padding: 16 0 0 0;
+}
+
+.pie-chart .chart-pie-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+}
+
+/* === Фильтры === */
+.filter-panel {
+    -fx-background-color: white;
+    -fx-padding: 20 24;
+    -fx-spacing: 16;
+    -fx-border-color: -neutral-200;
+    -fx-border-width: 0 0 1 0;
+}
+
+.filter-group {
+    -fx-spacing: 8;
+}
+
+.filter-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+    -fx-text-fill: -neutral-700;
+}
+
+/* === Статистические панели === */
+.stats-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.04), 8, 0, 0, 2);
+    -fx-padding: 24;
+    -fx-spacing: 8;
+}
+
+.stats-number {
+    -fx-font-size: 32px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -primary-600;
+}
+
+.stats-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-text-fill: -neutral-600;
+}
+
+.stats-change {
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+}
+
+.stats-change.positive {
+    -fx-text-fill: -success;
+}
+
+.stats-change.negative {
+    -fx-text-fill: -danger;
+}
+
+/* === Модальные окна === */
+.dialog-pane {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 32, 0, 0, 8);
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: transparent;
+    -fx-padding: 24 24 16 24;
+}
+
+.dialog-pane .content {
+    -fx-padding: 0 24 24 24;
+}
+
+.dialog-pane .button-bar {
+    -fx-padding: 16 24 24 24;
+    -fx-spacing: 12;
+}
+
+/* === Контекстное меню === */
+.context-menu {
+    -fx-background-color: white;
+    -fx-border-color: -neutral-200;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.12), 16, 0, 0, 4);
+    -fx-padding: 8;
+}
+
+.context-menu .menu-item {
+    -fx-padding: 8 16;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+}
+
+.context-menu .menu-item:focused {
+    -fx-background-color: -primary-50;
+    -fx-text-fill: -primary-700;
+}
+
+/* === Спиннеры === */
+.spinner {
+    -fx-background-color: white;
+    -fx-border-color: -neutral-300;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.spinner:focused {
+    -fx-border-color: -primary-500;
+    -fx-effect: dropshadow(gaussian, rgba(6, 182, 212, 0.2), 8, 0, 0, 0);
+}
+
+.spinner .text-field {
+    -fx-border-color: transparent;
+    -fx-background-color: transparent;
+}
+
+.spinner .increment-arrow-button,
+.spinner .decrement-arrow-button {
+    -fx-background-color: -neutral-100;
+    -fx-background-radius: 4;
+}
+
+.spinner .increment-arrow-button:hover,
+.spinner .decrement-arrow-button:hover {
+    -fx-background-color: -neutral-200;
+}
+
+/* === Анимации и переходы === */
+.animated {
+    -fx-transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.button, .table-row-cell, .menu-item, .context-menu .menu-item {
+    -fx-transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* === Скроллбары === */
+.scroll-bar {
+    -fx-background-color: transparent;
+    -fx-padding: 2;
+}
+
+.scroll-bar .track {
+    -fx-background-color: -neutral-100;
+    -fx-background-radius: 6;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: -neutral-300;
+    -fx-background-radius: 6;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: -neutral-400;
+}
+
+.scroll-bar .thumb:pressed {
+    -fx-background-color: -neutral-500;
+}
+
+/* === Темная тема === */
+.root.dark {
+    -fx-background-color: -neutral-900;
+    -fx-text-fill: -neutral-200;
+}
+
+.dark .card, .dark .card-compact {
+    -fx-background-color: -neutral-800;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 16, 0, 0, 4);
+}
+
+.dark .menu-bar {
+    -fx-background-color: -neutral-800;
+    -fx-border-color: -neutral-700;
+}
+
+.dark .text-field, .dark .text-area, .dark .combo-box {
+    -fx-background-color: -neutral-700;
+    -fx-border-color: -neutral-600;
+    -fx-text-fill: -neutral-200;
+    -fx-prompt-text-fill: -neutral-400;
+}
+
+.dark .table-view {
+    -fx-background-color: -neutral-800;
+    -fx-border-color: -neutral-700;
+}
+
+.dark .table-view .column-header-background {
+    -fx-background-color: -neutral-700;
+}
+
+.dark .table-row-cell:even {
+    -fx-background-color: -neutral-800;
+}
+
+.dark .table-row-cell:odd {
+    -fx-background-color: -neutral-750;
+}
+
+/* === Адаптивность === */
+@media (max-width: 1200px) {
+    .stats-card {
+        -fx-padding: 16;
+    }
+    
+    .stats-number {
+        -fx-font-size: 24px;
+    }
+}
+
+/* === Утилитарные классы === */
+.text-center { -fx-alignment: center; }
+.text-left { -fx-alignment: center-left; }
+.text-right { -fx-alignment: center-right; }
+
+.mt-1 { -fx-margin: 8 0 0 0; }
+.mt-2 { -fx-margin: 16 0 0 0; }
+.mt-3 { -fx-margin: 24 0 0 0; }
+
+.p-1 { -fx-padding: 8; }
+.p-2 { -fx-padding: 16; }
+.p-3 { -fx-padding: 24; }
+
+.rounded-sm { -fx-background-radius: 4; -fx-border-radius: 4; }
+.rounded { -fx-background-radius: 8; -fx-border-radius: 8; }
+.rounded-lg { -fx-background-radius: 12; -fx-border-radius: 12; }
+
+.shadow-sm { -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.04), 4, 0, 0, 1); }
+.shadow { -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 8, 0, 0, 2); }
+.shadow-lg { -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.12), 16, 0, 0, 4); }
+
+/* === Hover эффекты === */
+.hover-lift:hover {
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 20, 0, 0, 8);
+}
+
+.hover-glow:hover {
+    -fx-effect: dropshadow(gaussian, -primary-500, 16, 0, 0, 0);
+}
